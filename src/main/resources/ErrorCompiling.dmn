@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dmn:definitions xmlns:dmn="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns="Validation" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_028FC476-04E8-4C86-9955-96941E14970B" name="Validation" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="Validation">
+  <dmn:description>individual input decisions that are collected in a single output decision</dmn:description>
+  <dmn:extensionElements />
+  <dmn:itemDefinition id="_2B0DF174-3C81-44E8-9E7B-3C0D06530A68" name="FBPPayload" isCollection="false">
+    <dmn:itemComponent id="_6BBF4137-092C-4917-A994-C434E94B13BC" name="currentPeriod" isCollection="false">
+      <dmn:typeRef>FullPolicyPeriod</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_4E444FD7-D9D9-4015-AB1F-67BD09040B24" name="FullPolicyPeriod" isCollection="false">
+    <dmn:itemComponent id="_D7529DCE-4FA8-4B25-BE8F-1E361131B5EE" name="slices" isCollection="true">
+      <dmn:typeRef>PolicyPeriod</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_210CD25E-52F4-48F0-AF3F-68C7DEF2F01C" name="PolicyPeriod" isCollection="false">
+    <dmn:itemComponent id="_8784413B-BCDD-4B7A-87F2-0BEF3D148091" name="sliceDate" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_766879D6-77E2-454E-BD22-AB04B8B80801" name="jobStatus" isCollection="false">
+      <dmn:typeRef>JobStatus</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_902D1533-9680-4230-A8D3-F29C1F58DA8C" name="id" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_BC54C6F6-189F-421B-9910-4FF7928C6194" name="baseState" isCollection="false">
+      <dmn:itemComponent id="_090B1F62-9B54-4BF4-B531-2F0BDC6288B1" name="code" isCollection="false">
+        <dmn:typeRef>string</dmn:typeRef>
+      </dmn:itemComponent>
+      <dmn:itemComponent id="_8DB44865-A4CE-49EC-8BFC-23DA255FD296" name="name" isCollection="false">
+        <dmn:typeRef>string</dmn:typeRef>
+      </dmn:itemComponent>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_61C75F61-A4CB-4AF2-B6E6-4379F55C847D" name="JobStatus" isCollection="false">
+    <dmn:itemComponent id="_56E3B74A-9B40-4DC7-AEA3-B66CB1E92D87" name="code" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_7854F96A-7F0A-4871-BDE7-971EFD36C6DC" name="name" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_EB56714E-DBA1-473F-BE30-7C578FF424C7" name="ValidationResult" isCollection="false">
+    <dmn:itemComponent id="_EE9BE128-F898-49C9-9302-E9D93097AD4C" name="result" isCollection="false">
+      <dmn:typeRef>boolean</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_57B3071C-5C1F-4531-B6C5-251143CC514C" name="sliceNumber" isCollection="false">
+      <dmn:typeRef>number</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_8235EE10-6711-4871-BC0D-E08A890EDA57" name="sliceId" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_E78088C5-F965-444A-9EF5-98483AC548A7" name="SliceData" isCollection="false">
+    <dmn:itemComponent id="_C2DD107C-0E77-4DE2-984D-9E464C83D45A" name="policyPeriod" isCollection="false">
+      <dmn:typeRef>PolicyPeriod</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_59F77B05-F9E2-4CFB-B9EA-336169F5E306" name="index" isCollection="false">
+      <dmn:typeRef>number</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_3E786D5E-B9B1-4A38-B83A-82E04C72EBFB" name="currentPeriod" isCollection="false">
+    <dmn:typeRef>FullPolicyPeriod</dmn:typeRef>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_0BA3B200-7E01-42A9-946A-07799D0E8956" name="Output" isCollection="false">
+    <dmn:itemComponent id="_64D159ED-7138-45A6-A7EF-213412F1DFD8" name="actions" isCollection="false">
+      <dmn:typeRef>Actions</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_E0B6C7C3-FF85-4139-9EC7-0C94E0F8089A" name="Actions" isCollection="true">
+    <dmn:typeRef>Action</dmn:typeRef>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_B58D1078-6E6A-48CA-AB45-0C60B5E2017A" name="Action" isCollection="false">
+    <dmn:itemComponent id="_B3F9328E-DA11-4A54-9C21-9604763ECF57" name="message" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_D9C61A55-682B-4E47-9560-23E452887B91" name="sliceDate" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_D0B7B7DE-5654-4CDD-9533-16298F8A3F54" name="action" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_0E6B6528-9335-4EDD-B58D-795374027737" name="Message" isCollection="false">
+    <dmn:itemComponent id="_2BDA06C0-CDA6-4E81-8A93-4B7FF6C1ADA5" name="defaultMessage" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_49A0EB4E-CB83-424C-A475-D3D8D884F572" name="localizedMessage" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:decisionService id="_EA49B896-DEC5-4486-B6FC-BB59128B957A" name="ProcessSlice">
+    <dmn:extensionElements />
+    <dmn:variable id="_8CF563C4-DA7D-449A-A283-E48B8E1F891C" name="ProcessSlice" />
+    <dmn:outputDecision href="#_71EA8D32-F4F7-40BF-B427-A60457D22D7C" />
+    <dmn:inputData href="#_FC982145-A6FC-4F43-A1AE-354660DE152C" />
+  </dmn:decisionService>
+  <dmn:inputData id="_FC982145-A6FC-4F43-A1AE-354660DE152C" name="currentPeriod">
+    <dmn:extensionElements />
+    <dmn:variable id="_B62A5F78-83B4-42ED-9448-9159E6EBF045" name="currentPeriod" typeRef="currentPeriod" />
+  </dmn:inputData>
+  <dmn:decision id="_71EA8D32-F4F7-40BF-B427-A60457D22D7C" name="ProcessSliceDecision">
+    <dmn:extensionElements />
+    <dmn:variable id="_A77C85CD-9872-43B5-BC68-20B0DF37777B" name="ProcessSliceDecision" typeRef="Actions" />
+    <dmn:informationRequirement id="_BE025810-1330-4F3E-BBE3-42BC1EBB75AB">
+      <dmn:requiredInput href="#_FC982145-A6FC-4F43-A1AE-354660DE152C" />
+    </dmn:informationRequirement>
+    <dmn:knowledgeRequirement id="_118194B9-E31A-4B8E-B758-D92CDF47F0BD">
+      <dmn:requiredKnowledge href="#_34EBBA01-6C91-4D87-8406-24C165E21BFE" />
+    </dmn:knowledgeRequirement>
+    <dmn:literalExpression id="_C2C88157-2B23-4576-8F82-FD07D48855AB">
+      <dmn:text>for i in 1..count(currentPeriod.slices) return _Validate({&quot;policyPeriod&quot; : currentPeriod.slices[i], &quot;index&quot;: i})</dmn:text>
+    </dmn:literalExpression>
+  </dmn:decision>
+  <dmn:inputData id="_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" name="SliceData">
+    <dmn:extensionElements />
+    <dmn:variable id="_61257CEE-F9E1-4EB2-9EC4-789328241E6A" name="SliceData" typeRef="SliceData" />
+  </dmn:inputData>
+  <dmn:decision id="_689400D2-BE0A-43AF-ABD5-4784F1B44E17" name="ValidateState">
+    <dmn:extensionElements />
+    <dmn:variable id="_1E94C368-675A-4EB9-A54A-ABFC6EF34AEE" name="ValidateState" typeRef="Action" />
+    <dmn:informationRequirement id="_C72E71C4-C1B8-4DAD-B10C-204C17ECD40F">
+      <dmn:requiredInput href="#_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" />
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_3D195E92-D879-4A06-9113-8B365D5188A2" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_04B7E11C-570E-4E54-BC85-60B0A61FCA27">
+        <dmn:inputExpression id="_730528E7-5447-4376-9001-F78724359E04" typeRef="number">
+          <dmn:text>SliceData.index</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_D03CB613-C21A-46C6-9CAB-A4A2F25F62FD">
+        <dmn:inputExpression id="_461363AF-D8A5-4273-BEE8-E78E9D6EF7E3" typeRef="string">
+          <dmn:text>SliceData.policyPeriod.baseState.code</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_58A2D3D5-37B8-4769-88B2-74DA81BE789B" name="action" typeRef="string" />
+      <dmn:output id="_98E974CF-8DD2-426D-81FB-B770CF7EE6BB" name="message" typeRef="string" />
+      <dmn:output id="_C0168935-5427-4C9B-BDA6-976654AABB23" name="sliceDate" typeRef="string" />
+      <dmn:annotation name="annotation-1" />
+      <dmn:rule id="_8BCAB6AB-45DC-40BA-9389-4E4B0B8FA978">
+        <dmn:inputEntry id="_A6B79FE3-2948-4E52-ACAA-CFC136996905">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_91C9B368-17E7-4E7C-A1E6-5D944AAAB6A6">
+          <dmn:text>&quot;MA&quot;</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_0CD064D0-8FE0-4742-8970-D607938A64B0">
+          <dmn:text>&quot;valid&quot;</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_39BC70D5-5E74-4940-B311-FD9BC2C8281B">
+          <dmn:text>&quot;Valid in MA&quot;</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_EECE6693-C30E-42F6-AB08-7AF3516AEAE6">
+          <dmn:text>SliceData.policyPeriod.sliceDate</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text></dmn:text>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_8D39BFE5-19F3-442B-986E-104FB2035940">
+        <dmn:inputEntry id="_E64FCAFD-7578-478B-A324-828925B52843">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_04E98E52-C72B-4F16-A03B-A62B0E598414">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_2B20B208-7686-4854-97ED-1790B8A5FA8C">
+          <dmn:text>&quot;invalid&quot;</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_497BBD45-1890-4FF9-84C9-BF28F1CC8E77">
+          <dmn:text>&quot;Not valid in &quot; + SliceData.policyPeriod.baseState.code</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_B90E584F-5ED4-4D7B-823C-8B9ED5400384">
+          <dmn:text>SliceData.policyPeriod.sliceDate</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text></dmn:text>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:decision id="_98353FE7-41E7-4267-A4C4-15B80A964470" name="Decision-1">
+    <dmn:extensionElements />
+    <dmn:variable id="_360D12FA-ECA6-4742-8137-EDBFF5050C35" name="Decision-1" typeRef="Actions" />
+    <dmn:informationRequirement id="_E05CDD7B-B216-4FD9-B232-6EAA47E13C98">
+      <dmn:requiredDecision href="#_689400D2-BE0A-43AF-ABD5-4784F1B44E17" />
+    </dmn:informationRequirement>
+    <dmn:context id="_11A2961E-DFC7-4E40-95C1-73E2CACF750A" label="Decision-1" typeRef="Actions">
+      <dmn:contextEntry id="_D02982E7-E71B-49E6-A622-B87709BBF84D">
+        <dmn:variable id="_CA0C64EA-3D7F-4C17-925F-8AFAF7B3FAF7" name="Actions" typeRef="Actions" />
+        <dmn:list id="_1BA6D70B-38A4-463A-8BD4-A56139C30290">
+          <dmn:literalExpression id="_BA478B09-263D-4AF2-A407-0FDE6465CD32">
+            <dmn:text>ValidateState</dmn:text>
+          </dmn:literalExpression>
+        </dmn:list>
+      </dmn:contextEntry>
+      <dmn:contextEntry id="_C7F22287-7B72-4EB5-BBE9-0DBEDCD2689C">
+        <dmn:literalExpression id="_AE45DD5F-F049-461E-9E05-5DFD571C9267">
+          <dmn:text>Actions</dmn:text>
+        </dmn:literalExpression>
+      </dmn:contextEntry>
+    </dmn:context>
+  </dmn:decision>
+  <dmn:decisionService name="_Validate" id="_34EBBA01-6C91-4D87-8406-24C165E21BFE">
+    <dmn:variable name="_Validate" id="_5000A53B-98A8-42BA-9D28-110D6C97200B" typeRef="Actions" />
+    <dmn:outputDecision href="#_98353FE7-41E7-4267-A4C4-15B80A964470" />
+    <dmn:encapsulatedDecision href="#_689400D2-BE0A-43AF-ABD5-4784F1B44E17" />
+    <dmn:inputData href="#_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" />
+  </dmn:decisionService>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_A879F2F6-1F06-4D27-94C0-87AEF9B1BC94" name="DRG" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_C2C88157-2B23-4576-8F82-FD07D48855AB">
+            <kie:width>805</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="dmnshape-drg-_EA49B896-DEC5-4486-B6FC-BB59128B957A" dmnElementRef="_EA49B896-DEC5-4486-B6FC-BB59128B957A" isCollapsed="false">
+        <dmndi:DMNStyle id="_2E61B8D4-FA06-42E7-B03D-700D1BEA506C">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="552" y="112" width="300" height="310" />
+        <dmndi:DMNLabel id="_5536CD84-21D0-45AE-9EDF-1FD5327E79AF" />
+        <dmndi:DMNDecisionServiceDividerLine id="_5D162B62-3955-4319-A8C9-A0C947E66B49">
+          <di:waypoint x="552" y="290" />
+          <di:waypoint x="837" y="290" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_FC982145-A6FC-4F43-A1AE-354660DE152C" dmnElementRef="_FC982145-A6FC-4F43-A1AE-354660DE152C" isCollapsed="false">
+        <dmndi:DMNStyle id="_C97809DA-0261-4776-9A1B-9072D45005A2">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="629" y="522" width="146" height="66" />
+        <dmndi:DMNLabel id="_114AD6B7-1441-4137-8D48-3AB96532D96C" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_71EA8D32-F4F7-40BF-B427-A60457D22D7C" dmnElementRef="_71EA8D32-F4F7-40BF-B427-A60457D22D7C" isCollapsed="false">
+        <dmndi:DMNStyle id="_A92634DB-7DDB-49DE-931E-AF818DEE3180">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="612" y="172" width="160" height="50" />
+        <dmndi:DMNLabel id="_FDA26BB4-8F94-43C5-8170-BD77F73A5FAA" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" dmnElementRef="_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" isCollapsed="false">
+        <dmndi:DMNStyle id="_D5660E04-C33F-42C0-8A5B-AB2C534D3448">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="182" y="552" width="100" height="50" />
+        <dmndi:DMNLabel id="_D6563619-ACA5-436E-99E1-A8BE8F651183" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_689400D2-BE0A-43AF-ABD5-4784F1B44E17" dmnElementRef="_689400D2-BE0A-43AF-ABD5-4784F1B44E17" isCollapsed="false">
+        <dmndi:DMNStyle id="_14F7666C-6F58-4A9E-B3A1-90B97A4BD568">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="172" y="342" width="100" height="50" />
+        <dmndi:DMNLabel id="_1796D019-BEFE-4E36-AF8F-2B613F93B482" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_98353FE7-41E7-4267-A4C4-15B80A964470" dmnElementRef="_98353FE7-41E7-4267-A4C4-15B80A964470" isCollapsed="false">
+        <dmndi:DMNStyle id="_1B1AA297-E187-4858-9239-A7021745DE78">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
+        </dmndi:DMNStyle>
+        <dc:Bounds x="172" y="172" width="100" height="50" />
+        <dmndi:DMNLabel id="_7CD7FAF7-9613-410B-BF3F-FD09BFC99A70" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_3588BA19-71A9-4F3A-9B8F-00943F46A158" dmnElementRef="_34EBBA01-6C91-4D87-8406-24C165E21BFE" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="112" y="112" width="240" height="340" />
+        <dmndi:DMNDecisionServiceDividerLine id="_99B8D8B8-EBB5-4F09-BEFB-F4E40EA045DE">
+          <di:waypoint x="112" y="290" />
+          <di:waypoint x="432" y="290" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="dmnedge-drg-_BE025810-1330-4F3E-BBE3-42BC1EBB75AB" dmnElementRef="_BE025810-1330-4F3E-BBE3-42BC1EBB75AB" sourceElement="dmnshape-drg-_FC982145-A6FC-4F43-A1AE-354660DE152C" targetElement="dmnshape-drg-_71EA8D32-F4F7-40BF-B427-A60457D22D7C">
+        <di:waypoint x="702" y="522" />
+        <di:waypoint x="692" y="222" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_C72E71C4-C1B8-4DAD-B10C-204C17ECD40F" dmnElementRef="_C72E71C4-C1B8-4DAD-B10C-204C17ECD40F" sourceElement="dmnshape-drg-_EB8FF461-8FE9-4D4B-84E9-54EA8143A6F4" targetElement="dmnshape-drg-_689400D2-BE0A-43AF-ABD5-4784F1B44E17">
+        <di:waypoint x="232" y="552" />
+        <di:waypoint x="222" y="392" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_E05CDD7B-B216-4FD9-B232-6EAA47E13C98" dmnElementRef="_E05CDD7B-B216-4FD9-B232-6EAA47E13C98" sourceElement="dmnshape-drg-_689400D2-BE0A-43AF-ABD5-4784F1B44E17" targetElement="dmnshape-drg-_98353FE7-41E7-4267-A4C4-15B80A964470">
+        <di:waypoint x="222" y="342" />
+        <di:waypoint x="222" y="222" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D737A997-A468-4A78-AB2D-DCD1C744F283" dmnElementRef="_118194B9-E31A-4B8E-B758-D92CDF47F0BD" sourceElement="_3588BA19-71A9-4F3A-9B8F-00943F46A158" targetElement="dmnshape-drg-_71EA8D32-F4F7-40BF-B427-A60457D22D7C">
+        <di:waypoint x="232" y="282" />
+        <di:waypoint x="612" y="197" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>
